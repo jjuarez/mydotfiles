@@ -44,6 +44,11 @@ terraform::state::cleanup() {
 
 terraform::plan() {
   # We need to pass all the command line, for example to allow the alias to work with targets
+  terraform plan --out="${PLAN_FILENAME}" -detailed-exitcode "${@}"
+}
+
+terraform::plan_unlocking() {
+  # We need to pass all the command line, for example to allow the alias to work with targets
   terraform plan -lock=false --out="${PLAN_FILENAME}" -detailed-exitcode "${@}"
 }
 
@@ -73,5 +78,6 @@ alias tfc='terraform::state::cleanup'
 alias tfi='terraform::state::init'
 alias tfw='terraform::state::wipeoff'
 alias tfp='terraform::plan'
+alias tfpu='terraform::plan_unlocking'
 alias tfps='terraform::plan::show'
 alias tfa='terraform::apply'
