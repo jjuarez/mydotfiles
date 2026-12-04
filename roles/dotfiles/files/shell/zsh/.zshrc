@@ -48,7 +48,6 @@ declare -A FEATURES_CONFIGURATION=(
   [atuin]=true
   [direnv]=true
   [ghe]=true
-  [github]=true
   [go]=true
   [ibmcloud]=true
   [krew]=true

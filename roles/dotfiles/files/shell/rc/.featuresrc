@@ -58,12 +58,6 @@ features::ghe() {
   source "${HOME}/.env.IBM.GHE.token"
 }
 
-features::github() {
-  utils::check_file "${HOME}/.env.github.jjuarez.token" || return 1
-
-  source "${HOME}/.env.github.jjuarez.token"
-}
-
 features::go() {
   utils::check_file "${HOME}/.gorc" || return 1
 
