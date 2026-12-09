@@ -1,190 +1,337 @@
-tap "github/gh"
-tap "mongodb/brew"
-tap "openshift-pipelines/pipelines-as-code"
+tap "mongodb/brew", trusted: true
+tap "straubt1/tap", trusted: true
+tap "terraform-linters/tap", trusted: true
+# Search tool like grep, but optimized for programmers
 brew "ack"
-brew "adr-tools"
-brew "openssl@3"
-brew "sqlite"
-brew "ansible-lint"
-brew "argo"
-brew "argocd"
-brew "atuin"
-brew "automake"
-brew "base64"
-brew "base91"
-brew "gettext"
-brew "bash"
-brew "bat"
-brew "coreutils"
-brew "bats-core"
-brew "buildkit"
-brew "cargo-binstall"
-brew "chart-testing"
-brew "checkov"
-brew "cmake"
-brew "cmake-docs"
-brew "colima"
-brew "conftest"
-brew "cookiecutter"
-brew "csvprintf"
-brew "ctags"
-brew "cue"
-brew "cuetools"
-brew "curlie"
-brew "d2"
-brew "difftastic"
-brew "direnv"
-brew "docker"
-brew "docker-buildx"
-brew "docker-compose"
-brew "duf"
-brew "expat"
-brew "eza"
-brew "figlet"
-brew "findutils"
-brew "fx"
-brew "fzf"
-brew "gawk"
-brew "gh"
-brew "git"
-brew "git-extras"
-brew "git-lfs"
-brew "git-secrets"
-brew "gitleaks"
-brew "gnu-getopt"
-brew "gnu-sed"
-brew "gnu-tar"
-brew "go"
-brew "gobackup"
-brew "golangci-lint"
-brew "goreleaser"
-brew "openjdk"
-brew "gradle"
-brew "grep"
-brew "hadolint"
-brew "helm"
-brew "htop"
-brew "infracost"
-brew "ipcalc"
-brew "iproute2mac"
-brew "istioctl"
-brew "jq"
-brew "jsonnet"
-brew "just"
-brew "k9s"
-brew "kind"
-brew "kubernetes-cli"
-brew "krew"
-brew "kube-linter"
-brew "kubecolor"
-brew "kubeconform"
-brew "kubie"
-brew "kustomize"
-brew "libb2"
-brew "qemu"
-brew "lima-additional-guestagents"
-brew "llvm@17"
-brew "lua"
-brew "luarocks"
-brew "make"
-brew "markdownlint-cli"
-brew "mas"
-brew "minikube"
-brew "mise"
-brew "mole"
-brew "mongosh"
-brew "moreutils"
-brew "most"
-brew "mypy"
-brew "zlib"
-brew "mysql-client"
-brew "nats-server"
-brew "ncdu"
-brew "neovim"
-brew "netcat"
-brew "nmap"
-brew "nushell"
-brew "opa"
-brew "openshift-cli"
-brew "pkgconf"
-brew "popeye"
-brew "postgresql@18"
-brew "pre-commit"
-brew "prek"
-brew "psgrep"
-brew "pv"
-brew "python@3.12"
-brew "redis"
-brew "regal"
-brew "remake"
-brew "ripgrep"
-brew "ruby"
-brew "ruff"
-brew "rust"
+# Static analysis and lint tool, for (ba)sh scripts
 brew "shellcheck"
+# Static checker for GitHub Actions workflow files
+brew "actionlint"
+# CLI tool for working with Architecture Decision Records
+brew "adr-tools"
+# Command-line interface for SQLite
+brew "sqlite"
+# Checks ansible playbooks for practices and behaviour
+brew "ansible-lint"
+# Get stuff done with container-native workflows for Kubernetes
+brew "argo"
+# Improved shell history for zsh, bash, fish and nushell
+brew "atuin"
+# Tool for generating GNU Standards-compliant Makefiles
+brew "automake"
+# Encode and decode base64 files
+brew "base64"
+# Utility to encode and decode base91 files
+brew "base91"
+# GNU internationalization (i18n) and localization (l10n) library
+brew "gettext"
+# Bourne-Again SHell, a UNIX command interpreter
+brew "bash"
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
+# Bash Automated Testing System
+brew "bats-core"
+# Concurrent, cache-efficient, and Dockerfile-agnostic builder toolkit
+brew "buildkit"
+# Binary installation for rust projects
+brew "cargo-binstall"
+# Container runtimes on MacOS (and Linux) with minimal setup
+brew "colima"
+# Test your configuration files using Open Policy Agent
+brew "conftest"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
+# Utility that creates projects from templates
+brew "cookiecutter"
+# GNU File, Shell, and Text utilities
+brew "coreutils"
+# Command-line utility for parsing CSV files
+brew "csvprintf"
+# Reimplementation of ctags(1)
+brew "ctags"
+# Validate and define text-based and dynamic configuration
+brew "cue"
+# Utilities for .cue and .toc files
+brew "cuetools"
+# Power of curl, ease of use of httpie
+brew "curlie"
+# Modern diagram scripting language that turns text to diagrams
+brew "d2"
+# Diff that understands syntax
+brew "difftastic"
+# Load/unload environment variables based on $PWD
+brew "direnv"
+# Pack, ship and run any application as a lightweight container
+brew "docker"
+# Docker CLI plugin for extended build capabilities with BuildKit
+brew "docker-buildx"
+# Isolated development environments using Docker
+brew "docker-compose"
+# Convert text between DOS, UNIX, and Mac formats
+brew "dos2unix"
+# Disk Usage/Free Utility - a better 'df' alternative
+brew "duf"
+# XML 1.0 parser
+brew "expat"
+# Modern, maintained replacement for ls
+brew "eza"
+# Banner-like program prints strings as ASCII art
+brew "figlet"
+# Collection of GNU find, xargs, and locate
+brew "findutils"
+# Terminal JSON viewer
+brew "fx"
+# Command-line fuzzy finder written in Go
+brew "fzf"
+# GNU awk utility
+brew "gawk"
+# GitHub command-line tool
+brew "gh"
+# Distributed revision control system
+brew "git"
+# Small git utilities
+brew "git-extras"
+# Git extension for versioning large files
+brew "git-lfs"
+# Prevents you from committing sensitive information to a git repo
+brew "git-secrets"
+# Audit git repos for secrets
+brew "gitleaks"
+# Render markdown on the CLI
+brew "glow"
+# Command-line option parsing utility
+brew "gnu-getopt"
+# GNU implementation of the famous stream editor
+brew "gnu-sed"
+# GNU version of the tar archiving utility
+brew "gnu-tar"
+# GNU implementation of time utility
+brew "gnu-time"
+# Open source programming language to build simple/reliable/efficient software
+brew "go"
+# Task is a task runner/build tool that aims to be simpler and easier to use
+brew "go-task"
+# CLI tool for backup your databases, files to cloud storages
+brew "gobackup"
+# Fast linters runner for Go
+brew "golangci-lint"
+# Deliver Go binaries as fast and easily as possible
+brew "goreleaser"
+# GNU grep, egrep and fgrep
+brew "grep"
+# Smarter Dockerfile linter to validate best practices
+brew "hadolint"
+# Kubernetes package manager
+brew "helm"
+# Improved top (interactive process viewer)
+brew "htop"
+# Calculate various network masks, etc. from a given IP address
+brew "ipcalc"
+# CLI wrapper for basic network utilities on macOS - ip command
+brew "iproute2mac"
+# Istio configuration command-line utility
+brew "istioctl"
+# Lightweight and flexible command-line JSON processor
+brew "jq"
+# Domain specific configuration language for defining JSON data
+brew "jsonnet"
+# Kubernetes CLI To Manage Your Clusters In Style!
+brew "k9s"
+# Run local Kubernetes cluster in Docker
+brew "kind"
+# Kubernetes command-line interface
+brew "kubernetes-cli"
+# Package manager for kubectl plugins
+brew "krew"
+# Colorize your kubectl output
+brew "kubecolor"
+# FAST Kubernetes manifests validator, with support for Custom Resources!
+brew "kubeconform"
+# Much more powerful alternative to kubectx and kubens
+brew "kubie"
+# Template-free customization of Kubernetes YAML manifests
+brew "kustomize"
+# Secure hashing function
+brew "libb2"
+# Generic machine emulator and virtualizer
+brew "qemu"
+# Additional guest agents for Lima
+brew "lima-additional-guestagents"
+# Powerful, lightweight programming language
+brew "lua"
+# Package manager for the Lua programming language
+brew "luarocks"
+# Utility for directing compilation
+brew "make"
+# CLI for Node.js style checker and lint tool for Markdown files
+brew "markdownlint-cli"
+# Mac App Store command-line interface
+brew "mas"
+# Run a Kubernetes cluster locally
+brew "minikube"
+# Deep clean and optimize your Mac
+brew "mole"
+# MongoDB Shell to connect, configure, query, and work with your MongoDB database
+brew "mongosh"
+# Collection of tools that nobody wrote when UNIX was young
+brew "moreutils"
+# Powerful paging program
+brew "most"
+# Experimental optional static type checker for Python
+brew "mypy"
+# Open source relational database management system
+brew "mysql-client"
+# NCurses Disk Usage
+brew "ncdu"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# Utility for managing network connections
+brew "netcat"
+# Port scanning utility for large networks
+brew "nmap"
+# Capability-based sandbox shell for AI agents with OS-enforced isolation
+brew "nono"
+# Open source, general-purpose policy engine
+brew "opa"
+# OpenShift command-line interface tools
+brew "openshift-cli"
+# Package compiler and linker metadata toolkit
+brew "pkgconf"
+# Kubernetes cluster resource sanitizer
+brew "popeye"
+# Object-relational database system
+brew "postgresql@18"
+# Framework for managing multi-language pre-commit hooks
+brew "pre-commit"
+# Fast Git hook manager written in Rust, drop-in alternative to pre-commit
+brew "prek"
+# Shortcut for the 'ps aux | grep' idiom
+brew "psgrep"
+# Monitor data's progress through a pipe
+brew "pv"
+# Persistent key-value database, with built-in net interface
+brew "redis"
+# Linter and language server for Rego
+brew "regal"
+# GNU Make with improved error handling, tracing, and a debugger
+brew "remake"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# Powerful, clean, object-oriented scripting language
+brew "ruby"
+# Extremely fast Python linter, written in Rust
+brew "ruff"
+# Safe, concurrent, practical language
+brew "rust"
+# Work with remote images registries
 brew "skopeo"
+# Terminal based presentation tool
 brew "slides"
+# SOcket CAT: netcat on steroids
 brew "socat"
+# Test SSL/TLS enabled services to discover supported cipher suites
 brew "sslscan"
+# Crypto and x509 Swiss-Army-Knife
+brew "step"
+# Tail multiple Kubernetes pods & their containers
 brew "stern"
-brew "tektoncd-cli"
+# CLI for interacting with TektonCD
+brew "tektoncd-cli", link: false
+# Tool to generate documentation from Terraform modules
 brew "terraform-docs"
+# Terraform version manager inspired by rbenv
 brew "tfenv"
-brew "tflint"
+# Static analysis security scanner for your terraform code
 brew "tfsec"
+# Update version constraints in your Terraform configurations
+brew "tfupdate"
+# Terminal multiplexer
 brew "tmux"
+# Display directories as trees (with optional color/HTML output)
 brew "tree"
+# Convert images to computer generated art using Delaunay triangulation
 brew "triangle"
+# Vulnerability scanner for container images, file systems, and Git repos
 brew "trivy"
+# CLI time zone visualizer
 brew "tz"
+# Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
-brew "volta"
+# Command-line client for WebSockets
 brew "websocat"
+# Internet file retriever
 brew "wget"
-brew "wireguard-tools"
+# HTTP benchmarking tool
 brew "wrk"
-brew "yamllint"
+# JavaScript package manager
 brew "yarn"
+# Process YAML, JSON, XML, CSV and properties documents from the CLI
 brew "yq"
-brew "zig"
+# General-purpose lossless data-compression library
+brew "zlib"
+# Shell extension to navigate your filesystem faster
 brew "zoxide"
+# Additional completion definitions for zsh
 brew "zsh-completions"
+# This package contains standard utilities for interacting with MongoDB.
 brew "mongodb/brew/mongodb-database-tools"
+# Password manager that keeps all passwords secure behind one password
 cask "1password"
+# Command-line interface for 1Password
 cask "1password-cli"
+# Terminal-based AI coding assistant
+cask "claude-code"
+# OpenAI's coding agent that runs in your terminal
 cask "codex"
-cask "codex-app"
-cask "cursor"
+# AI-powered translator
 cask "deepl"
+# Online diagram software
 cask "drawio"
+# Monospaced coding typeface with ligatures for programming operators
+cask "font-fira-code"
+# Fira Code patched with Nerd Fonts developer icons
+cask "font-fira-code-nerd-font"
+# Meslo LG patched with Nerd Fonts developer icons
 cask "font-meslo-lg-nerd-font"
-cask "ghostty"
+# Web browser
 cask "google-chrome"
+# Tools to protect your emails and files
 cask "gpg-suite"
+# Command-line API client
 cask "ibm-cloud-cli"
+# Terminal emulator as alternative to Apple's Terminal app
+cask "iterm2"
+# Productivity tool
 cask "launchbar"
+# Music app blocker utility
+cask "music-decoy"
+# Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
+# Move and resize windows using keyboard shortcuts or snap areas
 cask "rectangle"
+# Team communication and collaboration software
 cask "slack"
-cask "telegram"
+# Music streaming service
+cask "spotify"
+# Pluggable Terraform linter
+cask "terraform-linters/tap/tflint"
+# Configurable document editor that supports Markdown
 cask "typora"
+# Native desktop client for WhatsApp
 cask "whatsapp"
-mas "1Password for Safari", id: 1569813296
+mas "Keynote", id: 361285480
 mas "Keynote", id: 409183694
 mas "Kindle", id: 302584613
+mas "Numbers", id: 361304891
 mas "Numbers", id: 409203825
 mas "Pages", id: 409201541
+mas "Pages", id: 361309726
 mas "WireGuard", id: 1451685025
-vscode "anysphere.cursorpyright"
-vscode "hashicorp.terraform"
-vscode "mechatroner.rainbow-csv"
-vscode "ms-python.debugpy"
-vscode "ms-python.python"
-vscode "redhat.java"
-vscode "vscjava.vscode-gradle"
-vscode "vscjava.vscode-java-debug"
-vscode "vscjava.vscode-java-dependency"
-vscode "vscjava.vscode-java-pack"
-vscode "vscjava.vscode-java-test"
-vscode "vscjava.vscode-maven"
-vscode "vscodevim.vim"
+go "github.com/IBM-Cloud/redli"
+uv "tallyman-metrics"
+krew "deprecations"
+krew "neat"
+krew "netshoot/netshoot"
+krew "spy2"
+krew "view-secret"
+npm "pnpm"
